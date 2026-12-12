@@ -1,4 +1,4 @@
-# Komposit robot humanoid di lab robotika
+# Komposit Robot Humanoid Lab Robotika Ichiro ITS
 
 Ustu Bina Syahdiba, NRP 5054241001. EA234503 Visi Komputer, CPMK 4.
 

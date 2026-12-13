@@ -14,3 +14,15 @@
 
 - Menyesuaikan rancangan foto, hipotesis dan presentasi untuk lab robotika humanoid. Dua foto pertama memakai bulu kuas sebagai tepi halus. Foto belum diambil.
 - Menetapkan 50 foto utama dalam 17 set. Uji sementara tanpa LPIPS memeriksa 100 nama berkas foto, 64 baris perbandingan, 64 baris ablation, dua crop alpha dan 85 lembar pilihan. Angka ini menghitung keluaran uji, bukan hasil foto pribadi.
+
+## 13 Desember 2026 — Persiapan pemotretan di Lab Ichiro ITS
+
+- Checklist sudah mencakup 17 foto robot, 17 latar kosong, dan 16 foto acuan.
+  Setiap foto punya nama berkas pendamping untuk bukti NRP dan tanggal.
+- Pemotretan direncanakan mulai dari set 01. Urutannya latar kosong, robot
+  bersama kuas di bawah cahaya lab, lalu robot dengan latar polos dan lampu
+  hangat. Posisi kamera, robot, dan kuas perlu tetap sama pada dua foto terakhir.
+- Saat pengecekan, belum ada foto di `data/raw/` atau baris yang ditandai
+  selesai di checklist. Setelah enam berkas set 01 tersalin, periksa EXIF,
+  keselarasan posisi robot, dan detail bulu kuas pada resolusi kerja 960 piksel
+  sebelum melanjutkan ke set 02.

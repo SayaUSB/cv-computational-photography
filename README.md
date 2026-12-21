@@ -1,126 +1,42 @@
-# Komposit Robot Humanoid Lab Robotika Ichiro ITS
+# Komposit objek rumah tangga | Track M
 
-Ustu Bina Syahdiba, NRP 5054241001. EA234503 Visi Komputer, CPMK 4.
+Ustu Bina Syahdiba, 5054241001. EA234503 Visi Komputer, CPMK 4.
+D1=1 memilih Track M, D2=0 piramida Laplacian buatan sendiri, D3=0 closed-form matting dengan trimap. Pembandingnya alpha feathering. Masing-masing diuji dengan dan tanpa harmonisasi Lab.
 
-D1 = 1 (ganjil) memberi Track M. D2 = 0 memilih piramida Laplacian buatan
-sendiri. D3 = 0 memilih closed-form matting dengan trimap manual. Pembanding
-dasarnya alpha feathering. Kedua metode diuji dengan dan tanpa harmonisasi Lab.
+## Data 21 Desember 2026
 
-## Pemotretan
+Sebelas foto utama dan sebelas pendamping NRP disalin utuh ke data/raw. Pemetaan nama asli ada di data/checklist.csv. Foto di Tes adalah sumber lokal dan tidak diperlukan saat menjalankan program. Tidak tampak orang lain pada foto terpilih. Pemilik perlu mengonfirmasi izin dan memeriksa metadata lokasi sebelum berbagi.
 
-Target **50 foto utama** = 17 foreground (fg) + 17 latar kosong (bg) +
-16 foto acuan (ref). Siapkan juga 50 foto pendamping, total 100 JPEG.
-Gunakan [checklist 50 pasangan](data/checklist.csv) saat memotret.
-Nomor 01–16 masing-masing membutuhkan tiga foto utama. Nomor 17 hanya dua.
+| Set | Sumber | Latar tujuan | Evaluasi |
+|---|---|---|---|
+| 01 | Dinosaurus | wall_bg | Acuan 01_ref, posisi diperkirakan |
+| 02 | Botol ungu | wall_bg | Visual, label pada 02_ref berputar |
+| 03 | Boneka ikan | card_bg | Visual |
+| 04 | Deodoran | card_bg | Visual |
+| 05 | Botol semprot | card_bg | Visual |
 
+Foto close_bg dan red_fg adalah dokumentasi tambahan. Empat foto tanpa pasangan lengkap tidak disertakan. Untuk set 03 sampai 05, foto objek tanpa kertas di depan tembok menjadi sumber. Tidak ada acuan bersih di depan karton. Dua kondisi beda cahaya nyata belum terverifikasi.
 
-Gunakan kamera utama, JPEG asli, orientasi mendatar 4:3, tripod dan timer.
-Matikan mode potret. Pilih satu robot humanoid yang bisa difoto dalam posisi
-statis dengan izin lab. Siapkan kuas pembersih elektronik berbulu halus,
-karton polos yang kontras, lampu meja, serta kertas NRP 5054241001 dan tanggal.
-Pakai robot yang sama untuk 17 set. Sudut kamera boleh berubah antarset.
+Set 01 digeser 94 piksel ke kiri pada lebar 960 berdasarkan letak hidung. Ukuran, refleksi dan posisi kamera masih berbeda. PSNR, SSIM, LPIPS dan ablation 1 sampai 4 reduksi hanya untuk set 01 dan perlu dibaca sebagai perkiraan. Statistik Lab dan perbandingan visual mencakup kelima set.
 
-| Set | Komposisi dan cahaya | Nama dasar foto |
-|---|---|---|
-| 01 | Tampak depan, kuas tegak di samping tangan. Sumber lampu hangat, target lampu putih lab. | 01_fg, 01_bg, 01_ref |
-| 02 | Tampak serong, kuas di samping lengan. Sumber cahaya samping terang, target cahaya lab merata. | 02_fg, 02_bg, 02_ref |
-| 03–05 | Celah lengan dan torso di depan rak. Ambil dari kiri, kanan, lalu serong. | NN_fg, NN_bg, NN_ref |
-| 06–08 | Kaki robot di lapangan. Variasikan garis lurus, sudut, dan lingkaran lapangan. | NN_fg, NN_bg, NN_ref |
-| 09–11 | Badan robot di meja kerja. Gunakan latar polos, rak kabel, dan papan komponen. | NN_fg, NN_bg, NN_ref |
-| 12–14 | Kepala dan bahu. Variasikan arah cahaya sumber dari kiri, kanan, dan atas. | NN_fg, NN_bg, NN_ref |
-| 15–16 | Siluet seluruh robot dari depan dan belakang dengan latar lab yang ramai. | NN_fg, NN_bg, NN_ref |
-| 17 | Tampak serong di lokasi baru untuk uji visual dan suara responden saja. | 17_fg, 17_bg |
-
-Ganti NN dengan nomor dua digit. Setiap variasi memakai satu nomor tersendiri.
-
-**Dua foto tepi halus.** Untuk set 01 dan 02, letakkan kuas pada dudukan
-terpisah di samping robot. Bulu harus tampak jelas dengan latar di sela-selanya
-pada resolusi kerja 960 px. Dekatkan kamera jika bulu terlalu kecil.
-Masukkan robot, kuas dan dudukannya sebagai satu kelompok objek saat membuat
-trimap. Warnai daerah bulu yang ambigu dengan abu-abu. Pilih crop 200 × 200
-di ujung bulu pada masing-masing set. Tepi keras bodi saja tidak cukup.
-
-1. Pilih lokasi tujuan dan kunci posisi kamera, fokus, white balance dan
-   eksposur. Ambil bg sebelum menempatkan robot dan kuas. Jika robot harus
-   tetap di tempat, gunakan latar terpisah yang dapat dipindah dan foto latar
-   itu tanpa robot dari sudut, jarak dan pencahayaan yang sama.
-2. Untuk 01–16, ambil ref dengan robot beserta aksesori di posisi akhir di bawah
-   cahaya tujuan. Pastikan robot diam dan kuas tidak bergeser.
-3. Untuk fg, selipkan karton di belakang seluruh siluet objek sampai mengisi
-   latar. Pada 01 dan 02 ubah cahaya sesuai tabel. Jangan menggeser kamera,
-   robot atau kuas antara ref dan fg. Set 17 cukup bg dan fg.
-4. **Setiap** selesai satu foto utama, ambil foto kedua dengan kertas terlihat
-   di lokasi yang sama sebelum mengubah adegan. Contoh 01_fg.jpg dan
-   01_fg_nrp.jpg. Total 50 foto utama dan 50 pendamping di data/raw/.
-   Salin langsung lewat kabel atau transfer file asli. Ganti nama saja,
-   jangan ekspor ulang. Kode mengecek keberadaan EXIF, periksa sendiri
-   tanggal, keterbacaan kertas, keaslian dan keselarasan gambar.
-5. Jika memakai data pembanding tambahan, beri awalan ext_ dan pisahkan dari 50 foto.
-
-**Izin foto** — Belum ada foto pribadi dalam repo. Setelah pemotretan, tulis
-pernyataan yang benar di sini tentang ada tidaknya orang lain dan persetujuan
-mereka. Hindari wajah dan data sensitif. Periksa GPS di EXIF sebelum berbagi.
-Pertimbangkan repo privat dengan akses dosen agar file asli tetap utuh.
-
-## Instalasi dan demo
-
-Gunakan Python 3.12 dan terminal di akar repo. Contoh untuk Windows PowerShell.
+## Menjalankan dari akar repo dengan Python 3.12 (PowerShell)
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m unittest -v
-python demo.py data/raw/01_fg.jpg data/annotations/01_trimap.png --bg data/raw/01_bg.jpg --levels 4 --sigma 1.5
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe -m unittest
+.venv/Scripts/python.exe demo.py data/raw/03_fg.jpg data/annotations/03_trimap.png --bg data/raw/card_bg.jpg --levels 4 --sigma 1.5
+.venv/Scripts/python.exe prepare_crops.py
+.venv/Scripts/python.exe run_all.py --preview
 ```
 
-Untuk demo ringan cukup numpy, Pillow dan opencv-python. Dua argumen pertama
-menerima foto dan mask baru. Tanpa --bg, latar abu-abu membantu memeriksa tepi.
-Mask biner putih untuk objek otomatis mendapat pita tak pasti selebar radius
---radius 5 di tiap sisi. Untuk penilaian tetap gunakan trimap manual.
-Bandingkan --sigma 0.7 dengan --sigma 3 atau --levels 2 dengan --levels 4.
-Ganti --out untuk menyimpan tiap percobaan. Di compare.png, kolom kiri adalah
-feathering dan kanan piramida, dengan masukan pada baris pertama dan koreksi
-Lab pada baris terakhir. Saat memakai latar abu-abu konstan, simpangan baku
-target nol sehingga koreksi Lab menghilangkan variasi. Pakai latar foto untuk evaluasi.
+Demo menerima foto dan mask berukuran sama. Gunakan --radius untuk mask biner, --levels untuk reduksi piramida, --sigma untuk pelembutan. Draf trimap memakai 0 untuk latar, 128 untuk tepi ambigu dan 255 untuk objek. Periksa terutama serat dan celah sebelum evaluasi akhir.
 
-## Anotasi dan evaluasi
+Pratinjau di outputs/preview melewati LPIPS dan melewati penilaian alpha bila anotasi belum ada. Gunakan outputs/annotation/01_crop.png dan 03_crop.png sebagai sumber anotasi manual independen. Gambar opasitas skala abu-abu 200 x 200 tanpa mengubah ukuran, hitam untuk latar, putih untuk objek, abu-abu untuk piksel campuran. Simpan sebagai data/annotations/01_alpha.png dan 03_alpha.png. Jangan menyalin prediksi model.
 
-1. Buat data/annotations/01_trimap.png hingga 17_trimap.png secara manual
-   di editor gambar. Samakan ukuran dengan fg setelah orientasi EXIF. Gunakan
-   255 untuk objek pasti, 0 untuk latar pasti dan 128 untuk area tepi ambigu.
-   Simpan PNG abu-abu tanpa transparansi. Sisakan area hitam dan putih.
-2. Jalankan python prepare_crops.py. Lihat outputs/annotation/*_full.png.
-   Ubah x,y di data/crops.csv sesuai pojok kiri atas crop di foto kerja
-   (sisi terpanjang maksimal 960 px). Jalankan ulang sampai semua 17 crop memuat tepi.
-3. Anotasi alpha dari 01_crop.png dan 02_crop.png secara independen pada
-   resolusi 200 × 200. Pertahankan detail tepi dengan nilai kontinu dari
-   0 sampai 255. Simpan di data/annotations/01_alpha.png dan 02_alpha.png.
-   Hindari menyalin prediksi model atau memakai trimap sebagai acuan.
-4. Jalankan **python run_all.py**. Saat pertama kali dipakai, LPIPS memuat
-   bobot AlexNet lewat Torch. Siapkan koneksi sebelum hari demo. Untuk cek
-   offline tanpa LPIPS, gunakan python run_all.py --preview (outputs/preview/).
-5. Tunjukkan 17 lembar R1_01.jpg sampai R1_17.jpg kepada responden pertama,
-   lalu R2 untuk orang kedua dan seterusnya. Tanyakan pilihan paling realistis
-   A/B/C/D per set. Jangan tunjukkan key.csv. Salin data/votes.example.csv
-   ke data/votes.csv dan isi pilihan 5 orang. Jalankan ulang perintah lengkap.
-   Untuk lebih dari lima, tambah baris dan gunakan --respondents N secara konsisten.
+Jalankan `.venv/Scripts/python.exe run_all.py` setelah anotasi lengkap. Bobot AlexNet untuk LPIPS diunduh saat pertama kali digunakan. Hasil akhir masuk ke outputs/. SAD dan MSE dihitung hanya pada area ambigu. Bagikan hanya gambar R1_01.jpg sampai R5_05.jpg sesuai nomor responden. Minta pilihan paling realistis A sampai D untuk setiap set. Isi salinan data/votes.example.csv sebagai data/votes.csv lalu jalankan kembali. Seed 1001. Jangan bagikan key.csv kepada responden.
 
-| Keluaran di outputs/ | Isi dan pemakaian pada slide |
-|---|---|
-| photos.jpg, photos_nrp.jpg | Kolase slide 3 |
-| matte.csv | SAD tanpa pembagi dan MSE pada alpha 0–1 di piksel unknown dua crop |
-| composite.csv | PSNR (dB), SSIM RGB, LPIPS AlexNet pada citra penuh set 01–16 |
-| lab.csv | Selisih absolut rerata dan simpangan baku tiap kanal objek pasti vs latar di luar objek |
-| votes.csv | Suara tiap metode per set setelah data responden lengkap |
-| 01/ sampai 17/ | grid.jpg, zoom.png, alpha dan empat hasil PNG |
-| ablation.csv, ablation.png | SSIM dan PSNR piramida + Lab, grafik rerata SSIM ± 1 simpangan baku untuk 1–4 reduksi |
-
-Pindahkan hasil ke slide 7–9. Laporkan cara merangkum 16 set beracuan dan jumlah
-suara. Lengkapi sendiri slide 10–12 dan kesimpulan slide 14 lalu ekspor PDF
-baru. Draf PowerPoint tidak berubah otomatis. Perbarui deklarasi dan logbook
-pada minggu berikutnya. Rekam demo maksimal 8 menit dengan wajah, suara,
-layar dan penjelasan satu fungsi inti baris demi baris.
+HIPOTESIS.md dan draf presentasi lama masih merujuk skenario robot. Hipotesis asli dipertahankan sebagai riwayat. Analisis kegagalan dan perbandingan hipotesis dengan hasil harus ditulis sendiri oleh mahasiswa.
 
 ## Catatan implementasi
 

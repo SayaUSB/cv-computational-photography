@@ -26,3 +26,8 @@
   selesai di checklist. Setelah enam berkas set 01 tersalin, periksa EXIF,
   keselarasan posisi robot, dan detail bulu kuas pada resolusi kerja 960 piksel
   sebelum melanjutkan ke set 02.
+
+
+## 21 Desember 2026 - Foto rumah tangga
+
+Beralih dari rencana robot ke foto rumah. Memeriksa 26 JPEG dan menyalin 11 pasangan ber-EXIF tanpa mengubah sumber. Lima tes lulus. Pratinjau 5 set menghasilkan 20 komposit dan 25 lembar survei. Hanya set 01 digunakan untuk metrik acuan sementara. Berikutnya periksa trimap, anotasi dua crop secara manual, jalankan LPIPS dan kumpulkan suara asli.

@@ -72,9 +72,20 @@ Program membaca `data/annotations/01_alpha.png` dan `03_alpha.png` sebagai acuan
 
 ### Penilaian visual
 
-Lima responden masing-masing memilih gambar yang paling realistis dari empat pilihan untuk setiap objek. Urutan A–D diacak dengan seed 1001. Setiap responden menerima lima gambar sesuai nomornya, misalnya `R1_01.jpg` sampai `R1_05.jpg`. Pemetaan metode ada di `key.csv` untuk pengolah data.
+Google Form mencatat delapan jawaban untuk masing-masing dari lima objek. Semua pengisi melihat susunan gambar yang sama untuk satu objek. Urutan metode A sampai D mengikuti kunci R1 (seed 1001) dan berbeda antarobjek. Data yang tersedia berupa [jumlah suara per pilihan](data/form_counts.csv), tanpa identitas atau jawaban per individu.
 
-Jawaban belum terkumpul. Setelah 25 pilihan tersedia, simpan salinan [format jawaban](data/votes.example.csv) sebagai `data/votes.csv`, isi kolom `choice` dengan A–D, lalu jalankan ulang eksperimen. Rekap per metode ada di `votes.csv` dalam folder hasil. Jika gambar berubah, penilaian gambar tersebut perlu diulang.
+| Objek | Feathering | Piramida | Feathering + Lab | Piramida + Lab |
+|---|---:|---:|---:|---:|
+| Dinosaurus | 7 | 1 | 0 | 0 |
+| Botol ungu | 7 | 1 | 0 | 0 |
+| Boneka ikan | 5 | 3 | 0 | 0 |
+| Deodoran | 7 | 1 | 0 | 0 |
+| Botol semprot | 6 | 2 | 0 | 0 |
+| Total | 32 (80%) | 8 (20%) | 0 (0%) | 0 (0%) |
+
+Feathering mendapat suara terbanyak pada setiap objek. Persentase dihitung dari 40 pilihan. Metrik citra di atas hanya mencakup dinosaurus.
+
+Program membaca rekap Google Form dan menulis jumlah suara per metode ke `votes.csv` di folder hasil. Kunci R1 terdapat di lima baris pertama `key.csv`. Format lama `data/votes.csv` hanya untuk survei terpisah dengan urutan berbeda per orang. Jika berkas itu ada, program mendahulukannya. Jangan masukkan rekap Google Form ke format tersebut.
 
 ## Referensi
 

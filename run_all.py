@@ -102,6 +102,25 @@ def grid(path, pictures, columns, cell=(320, 240)):
     canvas.save(path)
 
 
+def form_votes(key, source):
+    # Semua pengisi Google Form melihat urutan R1 yang sama untuk tiap objek.
+    mapping = {r['case']: r for r in key if r['person'] == 1}
+    votes = []
+    for row in csv.DictReader(source):
+        case = row['case'].zfill(2)
+        if case not in mapping:
+            raise ValueError(f'Set tidak dikenal atau ganda: {case}')
+        order = mapping.pop(case)
+        tally = {order[k]: int(row[k]) for k in 'ABCD'}
+        if min(tally.values()) < 0 or sum(tally.values()) != 8:
+            raise ValueError(f'Set {case} harus memuat 8 suara yang valid.')
+        votes.append(dict(case=case, feather=tally['feather'], pyramid=tally['pyramid'],
+                          feather_lab=tally['feather_lab'], pyramid_lab=tally['pyramid_lab']))
+    if mapping:
+        raise ValueError('Rekap Google Form belum lengkap.')
+    return votes
+
+
 def survey(cases, count=5):
     rng = random.Random(SEED)
     key, votes = [], []
@@ -115,7 +134,8 @@ def survey(cases, count=5):
     write('key.csv', key)
     source = Path('data/votes.csv')
     if not source.exists():
-        (OUT / 'votes.csv').unlink(missing_ok=True)
+        with open('data/form_counts.csv', encoding='utf-8-sig') as f:
+            write('votes.csv', form_votes(key, f))
         return
     answers = {}
     with source.open(encoding='utf-8-sig') as f:

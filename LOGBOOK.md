@@ -26,6 +26,10 @@ Dari 26 JPEG, 11 pasangan lengkap masuk ke [daftar foto](data/checklist.csv). Ti
 - Hanya dinosaurus yang digunakan untuk metrik citra. Pergeseran 94 piksel ke kiri mendekatkan posisi hidung pada foto sumber ke foto acuan. Arah label botol ungu berbeda, sedangkan tiga objek lain tidak memiliki acuan bersih di depan karton.
 - LPIPS AlexNet berhasil dijalankan untuk keempat komposit dinosaurus. Nilainya berkisar antara 0,08343 dan 0,08917. Uji piramida dengan koreksi Lab mencakup satu sampai empat reduksi.
 - Pada demo boneka ikan, perubahan dari empat ke dua reduksi mengubah hasil piramida. Hasil feathering tetap identik. Kelima uji unit lulus.
-- Lima paket survei telah disiapkan, masing-masing berisi lima perbandingan. Dua anotasi alpha manual dan jawaban responden belum tersedia.
+- Lima paket survei telah disiapkan, masing-masing berisi lima perbandingan. Dua anotasi alpha manual belum tersedia.
 
 [Hipotesis awal](HIPOTESIS.md) tetap memuat rencana sebelum perubahan lokasi. Data rumah tangga belum memverifikasi dua pasangan dengan perbedaan pencahayaan nyata.
+
+### Rekap Google Form
+
+Setiap objek mendapat delapan jawaban. Pemeriksaan terhadap 20 gambar pilihan memastikan urutan A sampai D sesuai dengan kunci R1. Feathering menerima 32 dari 40 pilihan dan piramida Laplacian menerima 8. Kedua metode dengan koreksi Lab memperoleh 0 suara. Rekap disimpan per objek tanpa merekonstruksi jawaban individu.

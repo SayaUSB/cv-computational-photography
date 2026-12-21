@@ -13,7 +13,7 @@ Saya meminta bantuan untuk merencanakan pemotretan, memeriksa kualitas foto, men
 | Bagian | Bentuk bantuan |
 |---|---|
 | Implementasi | AI menyusun draf awal `matting.py`, `demo.py`, `run_all.py`, `prepare_crops.py`, `test_matting.py` dan konfigurasi proyek. AI juga membuat alat anotasi `annotate.py`. |
-| Data dan evaluasi | AI membantu mencocokkan pasangan foto, membuat draf trimap, memilih potongan tepi dan memperkirakan pergeseran set 01. Bantuan pengujian mencakup koreksi trimap set 02 dan 05, perhitungan LPIPS, serta pembuatan lembar survei. |
+| Data dan evaluasi | AI membantu mencocokkan pasangan foto, membuat draf trimap, memilih potongan tepi dan memperkirakan pergeseran set 01. Bantuan pengujian mencakup koreksi trimap set 02 dan 05, perhitungan LPIPS, pembuatan lembar survei dan pemetaan rekap Google Form ke metode sesuai kunci R1. |
 | Dokumentasi | AI membantu menyusun draf hipotesis, README, logbook, deklarasi ini, panduan demo, serta isi dan catatan pembicara slide 1–14. |
 
 ## Perubahan yang saya lakukan
@@ -26,4 +26,4 @@ AI menyarankan penambahan 13 berkas untuk melengkapi rencana pemotretan. Jumlah 
 
 Dengan bantuan AI, pemilihan data diubah menjadi pemeriksaan per pasangan. Hasilnya tercatat di [daftar foto](data/checklist.csv). Untuk set 03–05, foto di depan dinding digunakan sebagai sumber dan karton kosong sebagai latar. Ketiga set tersebut hanya dipakai untuk perbandingan visual komposit karena tidak ada foto acuan yang sesuai.
 
-Anotasi alpha manual dan jawaban responden belum tersedia. Perbandingan hipotesis dengan hasil serta analisis tiga kasus gagal belum ditulis.
+Rekap Google Form berasal dari jawaban responden. Anotasi alpha manual belum tersedia. Perbandingan hipotesis dengan hasil serta analisis tiga kasus gagal belum ditulis.

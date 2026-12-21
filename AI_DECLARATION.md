@@ -2,7 +2,7 @@
 
 | Bagian | Keterangan |
 |---|---|
-| Alat | ChatGPT, Codex berbasis GPT-6 |
+| Alat | GPT-6 |
 | Tujuan | Membantu implementasi, pengujian, pemahaman metode dan penataan presentasi |
 | Prompt utama (ringkasan) | Saya meminta panduan pengambilan foto, penilaian kualitas dataset, serta bantuan menyusun kode eksperimen dan slide presentasi. |
 | Kontribusi | Seluruh draf awal matting.py, demo.py, run_all.py, prepare_crops.py, test_matting.py, konfigurasi dan dokumentasi awal termasuk hipotesis, serta draf slide 1–14 dan penyesuaian skenario robot humanoid untuk 50 foto utama dan pembuatan checklist. Bantuan lanjutan mencakup penataan foto rumah tangga, draf trimap, pemilihan crop, penyelarasan posisi, penyesuaian kode dan dokumentasi, serta uji pratinjau. |

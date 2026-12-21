@@ -1,15 +1,29 @@
 # Deklarasi penggunaan AI
 
-| Bagian | Keterangan |
+**Alat yang digunakan**
+
+ChatGPT dan Codex dengan GPT-6.
+
+**Tujuan dan ringkasan prompt utama**
+
+Saya meminta bantuan untuk merencanakan pemotretan, memeriksa kualitas foto, menyusun kode matting dan blending, serta menyiapkan presentasi.
+
+## Bagian yang dibantu AI
+
+| Bagian | Bentuk bantuan |
 |---|---|
-| Alat | GPT-6 |
-| Tujuan | Membantu implementasi, pengujian, pemahaman metode dan penataan presentasi |
-| Prompt utama (ringkasan) | Saya meminta panduan pengambilan foto, penilaian kualitas dataset, serta bantuan menyusun kode eksperimen dan slide presentasi. |
-| Kontribusi | Seluruh draf awal matting.py, demo.py, run_all.py, prepare_crops.py, test_matting.py, konfigurasi dan dokumentasi awal termasuk hipotesis, serta draf slide 1–14 dan penyesuaian skenario robot humanoid untuk 50 foto utama dan pembuatan checklist. Bantuan lanjutan mencakup penataan foto rumah tangga, draf trimap, pemilihan crop, penyelarasan posisi, penyesuaian kode dan dokumentasi, serta uji pratinjau. |
-| Perubahan mahasiswa | Saya mengganti skenario robot di laboratorium dengan objek yang bisa saya foto di rumah pada malam hari. Saya memotret ulang dengan posisi kamera lebih stabil, menambahkan tanggal pada kertas NRP, dan menyediakan berkas asli agar metadata EXIF tetap tersedia. |
+| Implementasi | AI menyusun draf awal `matting.py`, `demo.py`, `run_all.py`, `prepare_crops.py`, `test_matting.py` dan konfigurasi proyek. AI juga membuat alat anotasi `annotate.py`. |
+| Data dan evaluasi | AI membantu mencocokkan pasangan foto, membuat draf trimap, memilih potongan tepi dan memperkirakan pergeseran set 01. Bantuan pengujian mencakup koreksi trimap set 02 dan 05, perhitungan LPIPS, serta pembuatan lembar survei. |
+| Dokumentasi | AI membantu menyusun draf hipotesis, README, logbook, deklarasi ini, panduan demo, serta isi dan catatan pembicara slide 1–14. |
 
-## Pemeriksaan dan koreksi
+## Perubahan yang saya lakukan
 
-AI sempat memperkirakan bahwa tambahan 13 berkas akan menghasilkan 13 pasangan lengkap. Saat foto dicocokkan secara visual berdasarkan objek, latar, dan keberadaan kertas NRP, ternyata hanya 11 pasangan yang lengkap. Tiga foto di depan karton hanya memiliki versi dengan kertas, sedangkan foto acuan botol merah tidak memiliki pendamping. Seleksi berbantuan AI menggunakan 11 pasangan yang dapat dicocokkan dan menyisihkan empat berkas lainnya.
+Saya mengganti rencana pemotretan robot di laboratorium dengan objek rumah tangga agar pemotretan bisa dilakukan di rumah pada malam hari. Saya mengambil foto sendiri. Setelah memeriksa set pertama, saya memotret ulang dengan posisi kamera lebih stabil, mencantumkan tanggal di samping NRP dan menyediakan berkas asli agar EXIF tetap terbaca.
 
-Pemeriksaan metadata pada 20 salinan WhatsApp tidak menemukan EXIF. Pada 26 foto pengganti, waktu pemotretan dapat dibaca dari EXIF. Sebanyak 11 pasangan foto utama dan pendamping dipilih untuk dokumentasi.
+## Contoh pemeriksaan saran AI
+
+AI menyarankan penambahan 13 berkas untuk melengkapi rencana pemotretan. Jumlah itu saja belum menjamin setiap foto punya pendamping. Pemeriksaan visual dengan mencocokkan objek, latar dan kertas NRP menunjukkan bahwa 26 berkas hanya membentuk 11 pasangan lengkap. Tiga foto di depan karton tidak memiliki versi tanpa kertas, sedangkan foto acuan botol merah tidak memiliki pendamping.
+
+Dengan bantuan AI, pemilihan data diubah menjadi pemeriksaan per pasangan. Hasilnya tercatat di [daftar foto](data/checklist.csv). Untuk set 03–05, foto di depan dinding digunakan sebagai sumber dan karton kosong sebagai latar. Ketiga set tersebut hanya dipakai untuk perbandingan visual komposit karena tidak ada foto acuan yang sesuai.
+
+Anotasi alpha manual dan jawaban responden belum tersedia. Perbandingan hipotesis dengan hasil serta analisis tiga kasus gagal belum ditulis.

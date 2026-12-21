@@ -71,7 +71,17 @@ def load_lpips():
     import torch
     import lpips
     torch.manual_seed(SEED)
-    model = lpips.LPIPS(net='alex').eval()
+    import hashlib
+    import io
+    # LPIPS 0.1.4 uses legacy serialization. Only load its exact bundled calibration.
+    weights = (Path(lpips.__file__).parent / 'weights/v0.1/alex.pth').read_bytes()
+    if hashlib.sha256(weights).hexdigest() != 'df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0':
+        raise ValueError('Bobot LPIPS berbeda dari paket lpips 0.1.4.')
+    model = lpips.LPIPS(net='alex', pretrained=False).eval()
+    state = torch.load(io.BytesIO(weights), map_location='cpu', weights_only=False)
+    if set(state) != {f'lin{i}.model.1.weight' for i in range(5)}:
+        raise ValueError('Kalibrasi LPIPS tidak lengkap.')
+    model.load_state_dict(state, strict=False)
 
     @torch.no_grad()
     def score(a, b):
@@ -199,12 +209,15 @@ def run(files, score, count):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--preview', action='store_true', help='Lewati LPIPS untuk pratinjau offline')
+    parser.add_argument('--pending-alpha', action='store_true', help='Hitung LPIPS sambil menunggu anotasi manual')
     parser.add_argument('--respondents', type=int, default=5)
     args = parser.parse_args()
     if args.respondents < 5:
         parser.error('Minimal 5 responden')
-    files = check(args.preview)
+    files = check(args.preview or args.pending_alpha)
     if args.preview:
         OUT = Path('outputs/preview')
+    elif args.pending_alpha:
+        OUT = Path('outputs/experiment')
     run(files, (lambda a,b: '') if args.preview else load_lpips(), args.respondents)
 

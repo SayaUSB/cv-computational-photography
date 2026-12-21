@@ -1,53 +1,85 @@
-# Komposit objek rumah tangga | Track M
+# Matting dan blending objek rumah tangga
 
-Ustu Bina Syahdiba, 5054241001. EA234503 Visi Komputer, CPMK 4.
-D1=1 memilih Track M, D2=0 piramida Laplacian buatan sendiri, D3=0 closed-form matting dengan trimap. Pembandingnya alpha feathering. Masing-masing diuji dengan dan tanpa harmonisasi Lab.
+**Ustu Bina Syahdiba · 5054241001**
 
-## Data 21 Desember 2026
+EA234503 Visi Komputer, CPMK 4
 
-Sebelas foto utama dan sebelas pendamping NRP disalin utuh ke data/raw. Pemetaan nama asli ada di data/checklist.csv. Foto di Tes adalah sumber lokal dan tidak diperlukan saat menjalankan program. Tidak tampak orang lain pada foto terpilih. Pemilik perlu mengonfirmasi izin dan memeriksa metadata lokasi sebelum berbagi.
+Eksperimen ini membandingkan *alpha feathering* dan piramida Laplacian untuk memindahkan lima objek ke latar baru. Setiap metode menghasilkan dua komposit, satu dengan warna asli dan satu dengan koreksi warna Lab.
 
-| Set | Sumber | Latar tujuan | Evaluasi |
-|---|---|---|---|
-| 01 | Dinosaurus | wall_bg | Acuan 01_ref, posisi diperkirakan |
-| 02 | Botol ungu | wall_bg | Visual, label pada 02_ref berputar |
-| 03 | Boneka ikan | card_bg | Visual |
-| 04 | Deodoran | card_bg | Visual |
-| 05 | Botol semprot | card_bg | Visual |
+Tiga digit terakhir NRP adalah **001**. Dari kanan, D1 = 1 menentukan Track M, D2 = 0 menentukan implementasi piramida Laplacian, dan D3 = 0 menentukan *closed-form matting* dengan trimap.
 
-Foto close_bg dan red_fg adalah dokumentasi tambahan. Empat foto tanpa pasangan lengkap tidak disertakan. Untuk set 03 sampai 05, foto objek tanpa kertas di depan tembok menjadi sumber. Tidak ada acuan bersih di depan karton. Dua kondisi beda cahaya nyata belum terverifikasi.
+## Menjalankan demo
 
-Set 01 digeser 94 piksel ke kiri pada lebar 960 berdasarkan letak hidung. Ukuran, refleksi dan posisi kamera masih berbeda. PSNR, SSIM, LPIPS dan ablation 1 sampai 4 reduksi hanya untuk set 01 dan perlu dibaca sebagai perkiraan. Statistik Lab dan perbandingan visual mencakup kelima set.
-
-## Menjalankan dari akar repo dengan Python 3.12 (PowerShell)
+Jalankan perintah berikut dari direktori proyek di PowerShell dengan Python 3.12.
 
 ```powershell
 python -m venv .venv
 .venv/Scripts/python.exe -m pip install -r requirements.txt
 .venv/Scripts/python.exe -m unittest
 .venv/Scripts/python.exe demo.py data/raw/03_fg.jpg data/annotations/03_trimap.png --bg data/raw/card_bg.jpg --levels 4 --sigma 1.5
-.venv/Scripts/python.exe prepare_crops.py
-.venv/Scripts/python.exe run_all.py --preview
 ```
 
-Demo menerima foto dan mask berukuran sama. Gunakan --radius untuk mask biner, --levels untuk reduksi piramida, --sigma untuk pelembutan. Draf trimap memakai 0 untuk latar, 128 untuk tepi ambigu dan 255 untuk objek. Periksa terutama serat dan celah sebelum evaluasi akhir.
+Buka `outputs/demo/compare.png`. Baris atas memperlihatkan foto sumber dan latar. Dua baris berikutnya membandingkan feathering di kiri dan piramida di kanan, sebelum dan sesudah koreksi Lab.
 
-Pratinjau di outputs/preview melewati LPIPS dan melewati penilaian alpha bila anotasi belum ada. Gunakan outputs/annotation/01_crop.png dan 03_crop.png sebagai sumber anotasi manual independen. Gambar opasitas skala abu-abu 200 x 200 tanpa mengubah ukuran, hitam untuk latar, putih untuk objek, abu-abu untuk piksel campuran. Simpan sebagai data/annotations/01_alpha.png dan 03_alpha.png. Jangan menyalin prediksi model.
+Foto dan mask harus berukuran sama setelah koreksi orientasi EXIF. Tanpa `--bg`, program memakai latar abu-abu. Parameter `--levels` mengatur jumlah reduksi piramida, `--sigma` mengatur lebar transisi feathering, dan `--radius` menentukan lebar tepi saat program mengubah mask biner menjadi trimap.
 
-Jalankan `.venv/Scripts/python.exe run_all.py` setelah anotasi lengkap. Bobot AlexNet untuk LPIPS diunduh saat pertama kali digunakan. Hasil akhir masuk ke outputs/. SAD dan MSE dihitung hanya pada area ambigu. Bagikan hanya gambar R1_01.jpg sampai R5_05.jpg sesuai nomor responden. Minta pilihan paling realistis A sampai D untuk setiap set. Isi salinan data/votes.example.csv sebagai data/votes.csv lalu jalankan kembali. Seed 1001. Jangan bagikan key.csv kepada responden.
+## Data dan foto acuan
 
-HIPOTESIS.md dan draf presentasi lama masih merujuk skenario robot. Hipotesis asli dipertahankan sebagai riwayat. Analisis kegagalan dan perbandingan hipotesis dengan hasil harus ditulis sendiri oleh mahasiswa.
+Saya memotret objek di rumah pada malam 21 Desember 2026. Dari 26 foto, 11 foto utama memiliki pendamping dengan NRP dan tanggal. [Daftar pasangan](data/checklist.csv) mencatat nama asli untuk 22 JPEG di `data/raw/`. Tidak ada orang lain yang tampak dalam foto terpilih. Berkas asli menyimpan EXIF, termasuk lokasi pemotretan.
 
-## Catatan implementasi
+| Set | Objek | Latar tujuan | Penggunaan |
+|---|---|---|---|
+| 01 | Boneka dinosaurus | Dinding | Perbandingan visual dan metrik terhadap `01_ref.jpg` |
+| 02 | Botol ungu | Dinding | Visual. Arah label pada foto acuan berbeda. |
+| 03 | Boneka ikan | Karton | Visual dan potongan untuk anotasi alpha |
+| 04 | Deodoran | Karton | Visual |
+| 05 | Botol semprot | Karton | Visual |
 
-- matting.py menghitung aksi Laplacian hanya pada jendela 3 × 3 yang
-  menyentuh piksel unknown, lalu menyelesaikan sistem dengan gradien konjugat.
-  Mask abu-abu yang sangat luas perlu dipersempit untuk membatasi memori.
-- Piramida menyimpan selisih citra terhadap hasil downsample lalu upsample.
-  Rekonstruksi memakai ukuran eksplisit agar resolusi ganjil tetap sesuai.
-- Warna objek memakai RGB sumber, sehingga piksel transisi dapat membawa
-  warna latar lama. Tidak ada estimasi warna foreground terpisah.
-- Referensi metode: Levin, Lischinski & Weiss (2008), A Closed-Form Solution
-  to Natural Image Matting. Burt & Adelson (1983), A Multiresolution Spline
-  with Application to Image Mosaics. Zhang dkk. (2018), The Unreasonable
-  Effectiveness of Deep Features as a Perceptual Metric.
+Set 03–05 memakai foto objek di depan dinding sebagai sumber karena versi di depan karton memuat kertas NRP. Foto `close_bg` dan `red_fg` menjadi dokumentasi tambahan.
+
+Pada set 01, program menggeser foto sumber dan trimap 94 piksel ke kiri pada lebar kerja 960 piksel. Patokannya ujung hidung dinosaurus. Perbedaan skala, sudut kamera dan pantulan lantai masih memengaruhi skor. Dua pasangan dengan perbedaan pencahayaan nyata belum terverifikasi.
+
+## Reproduksi eksperimen
+
+| Perintah setelah `.venv/Scripts/python.exe` | Hasil |
+|---|---|
+| `run_all.py --preview` | Pratinjau tanpa LPIPS di `outputs/preview/` |
+| `run_all.py --pending-alpha` | Pengukuran termasuk LPIPS di `outputs/experiment/` meski anotasi belum lengkap |
+| `run_all.py` | Evaluasi lengkap di `outputs/` setelah kedua anotasi alpha tersedia |
+
+LPIPS mengunduh bobot AlexNet saat pertama kali dijalankan. Setiap folder hasil memuat perbandingan gambar, potongan tepi, statistik Lab dan lembar survei. PSNR, SSIM, LPIPS serta uji 1–4 reduksi memakai set 01 saja. Hasil berikut berasal dari `outputs/experiment/composite.csv`.
+
+| Metode | PSNR (dB) | SSIM | LPIPS |
+|---|---:|---:|---:|
+| Feathering | 27,63 | 0,87896 | 0,08343 |
+| Piramida Laplacian | 27,89 | 0,87917 | 0,08516 |
+| Feathering + Lab | 24,25 | 0,87625 | 0,08834 |
+| Piramida + Lab | 24,45 | 0,87675 | 0,08917 |
+
+### Anotasi alpha
+
+Trimap memisahkan latar (0), tepi ambigu (128) dan objek (255). Program memperkirakan alpha pada tepi dengan model warna lokal 3 × 3 dan metode gradien konjugat. Warna piksel sumber tetap dipakai sehingga warna latar lama bisa terbawa di tepi.
+
+```powershell
+.venv/Scripts/python.exe prepare_crops.py
+.venv/Scripts/python.exe annotate.py 01
+.venv/Scripts/python.exe annotate.py 03
+```
+
+Alat anotasi membuka potongan RGB 200 × 200 dari [koordinat sumber](data/crops.csv). Panel kiri untuk melukis opasitas dan panel kanan untuk melihat hasil. Putih berarti objek penuh, hitam berarti latar, dan abu-abu berarti campuran. Klik kiri untuk melukis, klik kanan untuk menghapus. Radius 0 menghasilkan goresan satu piksel. Tombol `u` membatalkan goresan, `s` menyimpan, dan `Esc` keluar tanpa menyimpan.
+
+Program membaca `data/annotations/01_alpha.png` dan `03_alpha.png` sebagai acuan manual yang terpisah dari prediksi. SAD dan MSE hanya mencakup piksel ambigu dalam kedua potongan. Kedua berkas acuan belum tersedia.
+
+### Penilaian visual
+
+Lima responden masing-masing memilih gambar yang paling realistis dari empat pilihan untuk setiap objek. Urutan A–D diacak dengan seed 1001. Setiap responden menerima lima gambar sesuai nomornya, misalnya `R1_01.jpg` sampai `R1_05.jpg`. Pemetaan metode ada di `key.csv` untuk pengolah data.
+
+Jawaban belum terkumpul. Setelah 25 pilihan tersedia, simpan salinan [format jawaban](data/votes.example.csv) sebagai `data/votes.csv`, isi kolom `choice` dengan A–D, lalu jalankan ulang eksperimen. Rekap per metode ada di `votes.csv` dalam folder hasil. Jika gambar berubah, penilaian gambar tersebut perlu diulang.
+
+## Referensi
+
+- Levin, Lischinski dan Weiss (2008). *A Closed-Form Solution to Natural Image Matting*.
+- Burt dan Adelson (1983). *A Multiresolution Spline with Application to Image Mosaics*.
+- Zhang dkk. (2018). *The Unreasonable Effectiveness of Deep Features as a Perceptual Metric*.
+
+[Hipotesis awal](HIPOTESIS.md) · [Logbook](LOGBOOK.md) · [Deklarasi AI](AI_DECLARATION.md)

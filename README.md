@@ -47,7 +47,7 @@ Pada set 01, program menggeser foto sumber dan trimap 94 piksel ke kiri pada leb
 | `run_all.py --pending-alpha` | Pengukuran termasuk LPIPS di `outputs/experiment/` meski anotasi belum lengkap |
 | `run_all.py` | Evaluasi lengkap di `outputs/` setelah kedua anotasi alpha tersedia |
 
-LPIPS mengunduh bobot AlexNet saat pertama kali dijalankan. Setiap folder hasil memuat perbandingan gambar, potongan tepi, statistik Lab dan lembar survei. PSNR, SSIM, LPIPS serta uji 1–4 reduksi memakai set 01 saja. Hasil berikut berasal dari `outputs/experiment/composite.csv`.
+LPIPS mengunduh bobot AlexNet saat pertama kali dijalankan. Setiap folder hasil memuat perbandingan gambar, potongan tepi, statistik Lab dan lembar survei. PSNR, SSIM, LPIPS serta uji 1–4 reduksi memakai set 01 saja. Hasil berikut berasal dari `outputs/composite.csv`.
 
 | Metode | PSNR (dB) | SSIM | LPIPS |
 |---|---:|---:|---:|
@@ -68,7 +68,14 @@ Trimap memisahkan latar (0), tepi ambigu (128) dan objek (255). Program memperki
 
 Alat anotasi membuka potongan RGB 200 × 200 dari [koordinat sumber](data/crops.csv). Panel kiri untuk melukis opasitas dan panel kanan untuk melihat hasil. Putih berarti objek penuh, hitam berarti latar, dan abu-abu berarti campuran. Klik kiri untuk melukis, klik kanan untuk menghapus. Radius 0 menghasilkan goresan satu piksel. Tombol `u` membatalkan goresan, `s` menyimpan, dan `Esc` keluar tanpa menyimpan.
 
-Program membaca `data/annotations/01_alpha.png` dan `03_alpha.png` sebagai acuan manual yang terpisah dari prediksi. SAD dan MSE hanya mencakup piksel ambigu dalam kedua potongan. Kedua berkas acuan belum tersedia.
+Program membaca `data/annotations/01_alpha.png` dan `03_alpha.png` sebagai acuan manual yang terpisah dari prediksi. SAD dan MSE hanya mencakup piksel ambigu dalam kedua potongan. Kedua acuan manual sudah tersedia. Perintah anotasi di atas hanya diperlukan jika membuat ulang acuan. Program melindungi berkas yang sudah ada dari penimpaan.
+
+| Potongan 200 x 200 | Piksel ambigu | SAD | MSE |
+|---|---:|---:|---:|
+| 01 Dinosaurus | 5.771 | 1.187,91 | 0,13435 |
+| 03 Boneka ikan | 4.639 | 635,73 | 0,06679 |
+
+Kedua mask manual hanya berisi nilai 0 dan 255. Pengukuran di `outputs/matte.csv` membandingkan prediksi kontinu terhadap acuan biner pada skala 0 sampai 1. SAD merupakan jumlah galat absolut tanpa pembagian 1.000, sehingga nilainya juga dipengaruhi jumlah piksel. Acuan ini belum mengukur transparansi parsial serat.
 
 ### Penilaian visual
 

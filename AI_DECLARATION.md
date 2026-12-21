@@ -26,4 +26,4 @@ AI menyarankan penambahan 13 berkas untuk melengkapi rencana pemotretan. Jumlah 
 
 Dengan bantuan AI, pemilihan data diubah menjadi pemeriksaan per pasangan. Hasilnya tercatat di [daftar foto](data/checklist.csv). Untuk set 03–05, foto di depan dinding digunakan sebagai sumber dan karton kosong sebagai latar. Ketiga set tersebut hanya dipakai untuk perbandingan visual komposit karena tidak ada foto acuan yang sesuai.
 
-Rekap Google Form berasal dari jawaban responden. Anotasi alpha manual belum tersedia. Perbandingan hipotesis dengan hasil serta analisis tiga kasus gagal belum ditulis.
+Rekap Google Form berasal dari jawaban responden. Saya menggambar dua mask biner secara manual. AI membantu mengekstrak panel mask dari tangkapan layar tanpa mengubah nilai piksel, memeriksa kesesuaian dengan foto sumber, serta menghitung SAD dan MSE. Perbandingan hipotesis dengan hasil serta analisis tiga kasus gagal belum ditulis.

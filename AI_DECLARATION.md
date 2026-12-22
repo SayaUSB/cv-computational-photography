@@ -1,31 +1,26 @@
 # Deklarasi penggunaan AI
 
-**Alat yang digunakan**
+## Pekerjaan saya
 
-ChatGPT dan Codex dengan GPT-6.
+Saya mengganti rencana pemotretan robot di laboratorium dengan objek yang bisa saya foto di rumah pada malam hari. Saya memotret ulang dengan kamera lebih stabil, menambahkan tanggal pada kertas NRP, dan menyimpan foto asli beserta EXIF.
 
-**Tujuan dan ringkasan prompt utama**
+Saya menggambar mask biner untuk potongan dinosaurus dan boneka ikan. Saya juga mengumpulkan penilaian lewat Google Form dan memberikan rekap delapan jawaban per objek.
 
-Saya meminta bantuan untuk merencanakan pemotretan, memeriksa kualitas foto, menyusun kode matting dan blending, serta menyiapkan presentasi.
+Saya menulis analisis botol ungu, boneka ikan, dan botol semprot berdasarkan pengamatan saya. Untuk setiap kasus, saya menjelaskan bagian yang terlihat janggal, metode yang menimbulkannya, kemungkinan penyebab, dan usulan perbaikan. Saya membandingkan ketiga hipotesis dengan hasil pengukuran set dinosaurus. Saya merekam sendiri wajah dan suara untuk presentasi.
 
-## Bagian yang dibantu AI
+## Bantuan ChatGPT dan Codex (GPT-6)
 
-| Bagian | Bentuk bantuan |
+Prompt utama saya, diringkas dari beberapa percakapan, adalah meminta bantuan memeriksa kelengkapan foto, mengimplementasikan metode Track M sesuai NRP 001, menguji hasilnya, dan menyiapkan presentasi dari data serta tulisan saya.
+
+| Bagian | Bantuan yang digunakan |
 |---|---|
-| Implementasi | AI menyusun draf awal `matting.py`, `demo.py`, `run_all.py`, `prepare_crops.py`, `test_matting.py` dan konfigurasi proyek. AI juga membuat alat anotasi `annotate.py`. |
-| Data dan evaluasi | AI membantu mencocokkan pasangan foto, membuat draf trimap, memilih potongan tepi dan memperkirakan pergeseran set 01. Bantuan pengujian mencakup koreksi trimap set 02 dan 05, perhitungan LPIPS, pembuatan lembar survei dan pemetaan rekap Google Form ke metode sesuai kunci R1. |
-| Dokumentasi | AI membantu menyusun draf hipotesis, README, logbook, deklarasi ini, panduan demo, serta isi dan catatan pembicara slide 1–14. |
+| Data dan anotasi | Pencocokan pasangan foto, draf trimap dan koreksi set 02 serta 05, pemilihan potongan, alat anotasi, serta ekstraksi dua mask dari tangkapan layar (`prepare_crops.py`, `annotate.py`, `data/annotations/`). |
+| Kode dan pengujian | Draf implementasi matting, blending dan Lab (`matting.py` baris 6–116), pembacaan masukan dan demo (`demo.py` baris 11–61), konfigurasi, tes, serta perbaikan Lab saat latar seragam. |
+| Evaluasi | Perkiraan pergeseran set 01, perhitungan metrik termasuk LPIPS, pengacakan gambar dan pemetaan rekap suara (`run_all.py` baris 55–92 dan 105–243). |
+| Dokumentasi dan presentasi | Draf hipotesis awal, README, logbook, deklarasi ini, panduan demo, slide 1–14 dan catatan pembicara. Untuk slide 10–12, AI membantu memeriksa angka, menyunting ejaan dan meringkas analisis saya. AI juga membantu menyusun naskah, merekam eksekusi program dan menyunting video. |
 
-## Perubahan yang saya lakukan
+## Saran yang saya koreksi
 
-Saya mengganti rencana pemotretan robot di laboratorium dengan objek rumah tangga agar pemotretan bisa dilakukan di rumah pada malam hari. Saya mengambil foto sendiri. Setelah memeriksa set pertama, saya memotret ulang dengan posisi kamera lebih stabil, mencantumkan tanggal di samping NRP dan menyediakan berkas asli agar EXIF tetap terbaca.
+AI sempat menyarankan penambahan 13 berkas foto. Saya perlu memastikan setiap foto utama punya pendamping di lokasi yang sama. Setelah objek, latar, dan kertas NRP dicocokkan dengan bantuan AI, ternyata 26 berkas hanya menghasilkan 11 pasangan lengkap. Tiga foto di depan karton hanya tersedia dengan kertas NRP dan foto acuan botol merah tidak memiliki pendamping.
 
-## Contoh pemeriksaan saran AI
-
-AI menyarankan penambahan 13 berkas untuk melengkapi rencana pemotretan. Jumlah itu saja belum menjamin setiap foto punya pendamping. Pemeriksaan visual dengan mencocokkan objek, latar dan kertas NRP menunjukkan bahwa 26 berkas hanya membentuk 11 pasangan lengkap. Tiga foto di depan karton tidak memiliki versi tanpa kertas, sedangkan foto acuan botol merah tidak memiliki pendamping.
-
-Dengan bantuan AI, pemilihan data diubah menjadi pemeriksaan per pasangan. Hasilnya tercatat di [daftar foto](data/checklist.csv). Untuk set 03–05, foto di depan dinding digunakan sebagai sumber dan karton kosong sebagai latar. Ketiga set tersebut hanya dipakai untuk perbandingan visual komposit karena tidak ada foto acuan yang sesuai.
-
-Rekap Google Form berasal dari jawaban responden. Saya menggambar dua mask biner secara manual. AI membantu mengekstrak panel mask dari tangkapan layar tanpa mengubah nilai piksel, memeriksa kesesuaian dengan foto sumber, serta menghitung SAD dan MSE.
-
-Saya menulis perbandingan ketiga hipotesis dengan hasil eksperimen serta analisis kasus botol ungu, boneka ikan dan botol semprot. AI membantu mencocokkan angka dengan CSV, menyunting ejaan, menyesuaikan istilah dengan kode, serta meringkas dan menata tulisan saya di slide 10–12 dan catatan pembicara.
+Saya memakai [daftar pasangan](data/checklist.csv) untuk mendokumentasikan 22 foto yang dipilih. Set 03–05 menggunakan foto sumber di depan dinding dan karton kosong sebagai latar. Karena tidak ada foto acuan yang sesuai untuk ketiganya, saya membatasi pengukuran PSNR, SSIM, dan LPIPS pada set dinosaurus.

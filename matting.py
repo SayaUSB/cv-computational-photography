@@ -90,9 +90,14 @@ def harmonize(fg, bg, t):
     source, target = [cv.cvtColor(x, cv.COLOR_RGB2Lab) for x in (fg, bg)]
     obj = t == 255
     backdrop = target[t == 0]
-    mean, std = backdrop.mean(0), backdrop.std(0)
-    adjusted = (source - source[obj].mean(0)) * (std / source[obj].std(0).clip(1e-4)) + mean
-    corrected = cv.cvtColor(adjusted, cv.COLOR_Lab2RGB).clip(0, 1)
+    if np.all(backdrop == backdrop[0]):
+        print("Koreksi Lab dilewati karena latar seragam. Gunakan --bg dengan foto latar untuk menguji Lab.")
+        mean, std = backdrop[0], np.zeros(3, dtype=backdrop.dtype)
+        corrected = fg.copy()
+    else:
+        mean, std = backdrop.mean(0), backdrop.std(0)
+        adjusted = (source - source[obj].mean(0)) * (std / source[obj].std(0).clip(1e-4)) + mean
+        corrected = cv.cvtColor(adjusted, cv.COLOR_Lab2RGB).clip(0, 1)
     stats = {}
     for label, lab in [('before', source), ('after', cv.cvtColor(corrected, cv.COLOR_RGB2Lab))]:
         for key, gap in [('mean', lab[obj].mean(0)-mean), ('std', lab[obj].std(0)-std)]:

@@ -23,6 +23,8 @@ Buka `outputs/demo/compare.png`. Baris atas memperlihatkan foto sumber dan latar
 
 Foto dan mask harus berukuran sama setelah koreksi orientasi EXIF. Tanpa `--bg`, program memakai latar abu-abu. Parameter `--levels` mengatur jumlah reduksi piramida, `--sigma` mengatur lebar transisi feathering, dan `--radius` menentukan lebar tepi saat program mengubah mask biner menjadi trimap.
 
+Jika area latar pada trimap hanya memiliki satu warna di foto tujuan, program menampilkan pesan dan melewati koreksi Lab. Dalam kondisi ini, baris bawah `compare.png` sama dengan baris tengah. Gunakan foto latar yang bervariasi seperti pada perintah di atas untuk membandingkan efek koreksi warna.
+
 ## Data dan foto acuan
 
 Saya memotret objek di rumah pada malam 21 Desember 2026. Dari 26 foto, 11 foto utama memiliki pendamping dengan NRP dan tanggal. [Daftar pasangan](data/checklist.csv) mencatat nama asli untuk 22 JPEG di `data/raw/`. Tidak ada orang lain yang tampak dalam foto terpilih. Berkas asli menyimpan EXIF, termasuk lokasi pemotretan.

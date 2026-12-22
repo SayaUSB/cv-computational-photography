@@ -26,6 +26,15 @@ class TestMatting(unittest.TestCase):
         out, _ = harmonize(np.zeros_like(self.f), self.f, self.t)
         self.assertTrue(np.isfinite(out).all())
 
+    def test_uniform_backdrop_keeps_foreground(self):
+        bg = self.f.copy()
+        bg[self.t == 0] = 0.6
+        out, stats = harmonize(self.f, bg, self.t)
+        np.testing.assert_array_equal(out, self.f)
+        for key, value in stats.items():
+            if key.startswith('before_'):
+                self.assertEqual(value, stats[key.replace('before_', 'after_')])
+
     def test_bad_mask(self):
         with self.assertRaises(ValueError):
             trimap(np.zeros_like(self.mask))

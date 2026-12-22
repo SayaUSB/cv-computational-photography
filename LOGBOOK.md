@@ -43,3 +43,5 @@ Ketujuh uji unit lulus. Pengukuran pada area ambigu menghasilkan SAD 1.187,91 da
 ## 22 Desember 2026
 
 Saya menulis analisis tiga kasus dari set 02, 03 dan 05. Untuk setiap objek, saya mencatat bagian yang terlihat kurang alami, metode yang digunakan, dugaan penyebab dan usulan perbaikan. Slide 11–12 memuat ringkasan dan catatan pembicara memuat uraian tiap kasus. Usulan perbaikan belum diuji pada ketiga set tersebut.
+
+Saya membandingkan tiga prediksi awal dengan pengukuran set dinosaurus. Slide 10 merangkum selisih SSIM kedua metode, perubahan LPIPS setelah koreksi Lab dan hasil uji satu sampai empat reduksi. Pengukuran hanya memakai satu acuan. Kondisi bulu kuas dan perbedaan pencahayaan pada rencana awal belum diuji secara langsung.

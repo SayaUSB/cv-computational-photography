@@ -39,3 +39,7 @@ Setiap objek mendapat delapan jawaban. Pemeriksaan terhadap 20 gambar pilihan me
 Dua anotasi manual berasal dari panel kanan tangkapan layar set 01 dan 03. Setiap blok 3 x 3 piksel identik dipetakan kembali ke satu piksel sehingga ukuran acuan menjadi 200 x 200. Pemeriksaan ulang panel kiri cocok dengan kedua foto sumber. Nilai acuan hanya 0 dan 255.
 
 Ketujuh uji unit lulus. Pengukuran pada area ambigu menghasilkan SAD 1.187,91 dan MSE 0,13435 untuk dinosaurus (5.771 piksel), serta SAD 635,73 dan MSE 0,06679 untuk boneka ikan (4.639 piksel).
+
+## 22 Desember 2026
+
+Saya menulis analisis tiga kasus dari set 02, 03 dan 05. Untuk setiap objek, saya mencatat bagian yang terlihat kurang alami, metode yang digunakan, dugaan penyebab dan usulan perbaikan. Slide 11–12 memuat ringkasan dan catatan pembicara memuat uraian tiap kasus. Usulan perbaikan belum diuji pada ketiga set tersebut.
